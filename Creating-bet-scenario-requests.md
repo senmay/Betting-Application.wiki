@@ -1,8 +1,8 @@
 After cloning repo you need to have profiels set to "db".
-# Creating admin user(first user is an admin)
+### Creating admin user(first user is an admin)
 
-POST - http://localhost:8080/user/admin
-header: login - anyString
+POST - http://localhost:8080/user/admin  
+header: login - anyString  
 
 json:
 {
@@ -11,9 +11,9 @@ json:
   "balance": 100.00
 }
 
-# Creating user (header must be username of an admin)
-POST - http://localhost:8080/user/admin
-header: login - admin
+### Creating user (header must be username of an admin)
+POST - http://localhost:8080/user/admin  
+header: login - admin  
 json:
 {
   "email": "ddd@wp.pl",
@@ -21,26 +21,26 @@ json:
   "balance": 100.00
 }
 
-# Getting users from database (just for confirmation)
+### Getting users from database (just for confirmation)
 GET - http://localhost:8080/user
 
-# Creating team (only admin can create teams)
-POST - http://localhost:8080/team
-header: login - admin
+### Creating team (only admin can create teams)
+POST - http://localhost:8080/team  
+header: login - admin  
 json:
 {
   "name": "wisla"
 }
-# Creating team
-POST - http://localhost:8080/team
-header: login - admin
+### Creating team
+POST - http://localhost:8080/team  
+header: login - admin  
 json:
 {
   "name": "legia"
 }
-# Creating match(only admin can create matches)
-POST - http://localhost:8080/match
-header: login - admin
+### Creating match(only admin can create matches)
+POST - http://localhost:8080/match  
+header: login - admin  
 json:
 {
   "homeTeamId": 2,
@@ -52,11 +52,11 @@ json:
   "matchResultId": 0
 }
 
-# Get match
+### Get match
 GET - http://localhost:8080/match
 
-# Creating bet for user
-POST - http://localhost:8080/bet
+### Creating bet for user
+POST - http://localhost:8080/bet  
 json:
 {
   "matchId": 1,
@@ -65,16 +65,16 @@ json:
   "betAmount": 10
 }
 
-# Entering result of match(only admin can enter match result)
-POST - http://localhost:8080/results
-header: login - admin
+### Entering result of match(only admin can enter match result)
+POST - http://localhost:8080/results  
+header: login - admin  
 json:
 {
   "matchId": 1,
   "team1Score": 2,
   "team2Score": 1
 }
-# Checking if balance is updated after entering match result
+### Checking if balance is updated after entering match result
 GET - http://localhost:8080/user
 
 
