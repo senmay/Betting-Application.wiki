@@ -4,12 +4,13 @@ After cloning repo you need to have profiels set to "db".
 POST - http://localhost:8080/user/admin  
 header: login - anyString  
 
-json:
+```json
 {
   "email": "ddd@wp.pl",
   "username": "admin",
   "balance": 100.00
 }
+```
 
 ### Creating user (header must be username of an admin)
 POST - http://localhost:8080/user/admin  
